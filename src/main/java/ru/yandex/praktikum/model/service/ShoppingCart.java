@@ -1,6 +1,6 @@
-package service;
+package ru.yandex.praktikum.model.service;
 
-import model.Food;
+import ru.yandex.praktikum.model.Food;
 
 public class ShoppingCart {
     Food[] foodArray;
@@ -11,28 +11,24 @@ public class ShoppingCart {
 
     public double getTotalPrice() {
         double price = 0;
-        for(int i = 0; i < foodArray.length; i++) {
-                price = price + (foodArray[i].getPrice() * foodArray[i].getAmount());
+        for (int i = 0; i < foodArray.length; i++) {
+            price = price + (foodArray[i].getPrice() * foodArray[i].getAmount());
         }
         return price;
     }
 
     public double getTotalPriceWithDiscount() {
         double price = 0;
-        for(int i = 0; i < foodArray.length; i++) {
-
-            if (foodArray[i].getDiscount() != 0) {
-                price = price + (foodArray[i].getPrice() * foodArray[i].getAmount()*0.6);
-            } else {
-                price = price + (foodArray[i].getPrice() * foodArray[i].getAmount());
-            }
+        for (int i = 0; i < foodArray.length; i++) {
+            double discountedPriceMultiplier = (double) (100 - foodArray[i].getDiscount()) / 100;
+            price = price + (foodArray[i].getPrice() * foodArray[i].getAmount() * discountedPriceMultiplier);
         }
         return price;
     }
 
     public double getTotalVeganPrice() {
         double price = 0;
-        for(int i = 0; i < foodArray.length; i++) {
+        for (int i = 0; i < foodArray.length; i++) {
             if (foodArray[i].getIsVegetarian()) {
                 price = price + (foodArray[i].getPrice() * foodArray[i].getAmount());
             }

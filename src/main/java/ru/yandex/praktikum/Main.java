@@ -1,7 +1,9 @@
-import model.Apple;
-import model.Food;
-import model.Meat;
-import service.ShoppingCart;
+package ru.yandex.praktikum;
+
+import ru.yandex.praktikum.model.Apple;
+import ru.yandex.praktikum.model.Food;
+import ru.yandex.praktikum.model.Meat;
+import ru.yandex.praktikum.model.service.ShoppingCart;
 
 public class Main {
 
