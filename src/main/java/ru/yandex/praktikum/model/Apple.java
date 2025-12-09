@@ -16,7 +16,7 @@ public class Apple extends Food {
         if (colour == Colour.RED) {
             return Discount.RED_DISCOUNT;
         } else {
-            return Discount.NO_DISCOUNT;
+            return super.getDiscount();
         }
     }
 

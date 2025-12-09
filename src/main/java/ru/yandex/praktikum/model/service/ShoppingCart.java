@@ -3,7 +3,7 @@ package ru.yandex.praktikum.model.service;
 import ru.yandex.praktikum.model.Food;
 
 public class ShoppingCart {
-    Food[] foodArray;
+    private final Food[] foodArray;
 
     public ShoppingCart(Food[] foodArray) {
         this.foodArray = foodArray;
