@@ -18,7 +18,16 @@ public class ShoppingCart {
     }
 
     public double getTotalPriceWithDiscount() {
-        return 0;
+        double price = 0;
+        for(int i = 0; i < foodArray.length; i++) {
+
+            if (foodArray[i].getDiscount() != 0) {
+                price = price + (foodArray[i].getPrice() * foodArray[i].getAmount()*0.6);
+            } else {
+                price = price + (foodArray[i].getPrice() * foodArray[i].getAmount());
+            }
+        }
+        return price;
     }
 
     public double getTotalVeganPrice() {

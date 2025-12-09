@@ -1,6 +1,11 @@
 package model;
 
-public class Apple extends Food implements Discountable{
+import model.constants.Colour;
+import model.constants.Discount;
+
+import java.util.Objects;
+
+public class Apple extends Food{
     public String colour;
 
     public Apple(int amount, double price, String colour) {
@@ -9,10 +14,13 @@ public class Apple extends Food implements Discountable{
         isVegetarian = true;
     }
 
-    //Для красных яблок (colour равно "red") скидка должна быть равна 60%: соответствующий метод возвращает значение 60.
     @Override
     public int getDiscount(){
-        return 60;
+        if (Objects.equals(colour, Colour.RED)) {
+            return Discount.RED_DISCOUNT;
+        } else {
+            return Discount.NO_DISCOUNT;
+        }
     }
 
 
